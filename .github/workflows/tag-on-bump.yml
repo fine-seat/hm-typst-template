@@ -1,0 +1,48 @@
+name: Tag version bump
+
+on:
+  push:
+    branches: [main]
+    paths: [typst.toml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  tag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Create tag for new version
+        run: |
+          set -euo pipefail
+          V=$(grep -m1 '^version' typst.toml | cut -d'"' -f2)
+          TAG="v$V"
+
+          if [[ ! "$V" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error file=typst.toml::version '$V' is not x.y.z"
+            exit 1
+          fi
+
+          if git rev-parse -q --verify "refs/tags/$TAG" >/dev/null; then
+            echo "$TAG already exists, nothing to do"
+            exit 0
+          fi
+
+          # tag the commit that introduced this version, not just the latest push
+          sha="$(git log -S"version = \"$V\"" --format=%H -- typst.toml | head -1)"
+          sha="${sha:-$GITHUB_SHA}"
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag -a "$TAG" "$sha" -m "$TAG"
+          git push origin "$TAG"
+          echo "Created $TAG at $sha"
