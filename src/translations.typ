@@ -82,7 +82,27 @@
   seminar: (
     de: "Hauptseminar",
     en: "Graduate Seminar in"
-  )
+  ),
+  internship-report: (
+    de: "Praktikumsbericht",
+    en: "Internship Report",
+  ),
+  practical-semester: (
+    de: "Über das Praktische Studiensemester",
+    en: "On the Practical Semester",
+  ),
+  host-company: (
+    de: "Betreuendes Unternehmen",
+    en: "Host company",
+  ),
+  period: (
+    de: "Zeitraum",
+    en: "Period",
+  ),
+  study-group: (
+    de: "Semestergruppe",
+    en: "Study group",
+  ),
 )
 
 #let create-translations(lang) = {

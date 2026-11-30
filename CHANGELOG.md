@@ -1,5 +1,26 @@
 # Changelog
 
+## Unreleased
+
+> [!TIP]
+> Added an `internship-report` template for reports on the practical semester (Praxisbericht). Its title page shows the host company with optional logo and address, the internship period, the author with study group and student ID, and the submission date. The rest of the document uses the same layout as the other templates.
+> ```typst
+> #show: internship-report.with(
+>   author: "Erika Mustermann",
+>   gender: "w",
+>   student-id: 12345678,
+>   study-group: "IF5A",
+>   company: "Beispiel GmbH",
+>   company-logo: image("logo.png", height: 1.5cm),
+>   period-start: datetime(year: 2025, month: 8, day: 1),
+>   period-end: datetime(year: 2026, month: 3, day: 14),
+>   submission-date: datetime.today(),
+> )
+> ```
+
+> [!NOTE]
+> The `examples/` directory now includes `internship-report.typ`, which the `examples/Makefile` compiles as well.
+
 ## 0.1.13
 
 > [!TIP]

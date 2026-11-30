@@ -5,7 +5,7 @@
 
 Unofficial thesis, report and paper template for Munich University of Applied Sciences (Hochschule München).
 
-ℹ️ Currently supports FK07 and FK21 (MUC.DAI) theses, Modulararbeiten and Computer Science (IG) Hauptseminar papers.
+ℹ️ Currently supports FK07 and FK21 (MUC.DAI) theses, Modulararbeiten, internship reports (Praxisberichte/Praxissemester) and Computer Science (IG) Hauptseminar papers.
 
 ## Getting started
 
@@ -123,6 +123,29 @@ The template also supports Hauptseminar papers. Use `hauptseminar-paper` and pro
 ```
 
 The seminar layout includes a dedicated title page for the paper and a course/major label. A complete example is available in [`examples/hauptseminar.typ`](https://github.com/fine-seat/hm-typst-template/blob/v0.1.13/examples/hauptseminar.typ).
+
+### Internship report (Praxisbericht/Praxissemester)
+
+For the report on the practical semester, use `internship-report`. The title page lists the host company (optionally with its logo), the internship period, the author with study group and student ID, and the submission date:
+
+```typst
+#show: internship-report.with(
+	study-name: study-name.IFB,
+	author: "Erika Mustermann",
+	gender: "w",
+	student-id: 12345678,
+	study-group: "IF5A",
+	company: "Beispiel GmbH",
+	company-address: [Musterstraße 1 \ 80331 München],
+	company-logo: image("logo.png", height: 1.5cm),
+	period-start: datetime(year: 2025, month: 8, day: 1),
+	period-end: datetime(year: 2026, month: 3, day: 14),
+	submission-date: datetime.today(),
+	draft: false,
+)
+```
+
+`title` and `subtitle` default to "Praktikumsbericht" and "Über das Praktische Studiensemester" (or their English equivalents) and can be overridden. Internship reports do not include the declaration, abstract, or blocking notice. A complete example is available in `examples/internship-report.typ`.
 
 The repository contains complete examples for all supported document types. Compile them from the `examples` directory with:
 

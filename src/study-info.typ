@@ -135,6 +135,7 @@
       fk: resolve(fk.at(info.fk), lang),
       name: resolve(study-name-long.at(info.name, default: info.name), lang),
       degree: degree.at(info.degree),
+      degree-level: if info.degree.at(0) == "B" { "Bachelor" } else { "Master" },
       thesis-type: resolve(thesis-type.at(info.degree.at(0)), lang),
     )
   }

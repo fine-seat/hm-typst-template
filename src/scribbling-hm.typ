@@ -35,6 +35,12 @@
   print-list-of-tables: true,
   print-list-of-figures: true,
   major: none,
+  subtitle: none,
+  company: none,
+  company-address: none,
+  company-logo: none,
+  period-start: none,
+  period-end: none,
   body,
 ) = {
   if gender != none and gender not in ("m", "w", "d") {
@@ -177,6 +183,29 @@
       study-info: info,
       date-today: custom-date-format(datetime.today(), lang: language, pattern: "long"),
       major: major,
+      t: t,
+    )
+    pagebreak()
+  } else if document-type == "internship-report" {
+    import "components/titlepage.typ": internship-report-titlepage
+
+    let short-date(d) = if (d != none) { custom-date-format(d, lang: language, pattern: "dd.MM.yyyy") }
+
+    internship-report-titlepage(
+      title: title,
+      subtitle: subtitle,
+      author: author,
+      gender: gender,
+      id: student-id,
+      study-group: if (study-group != "") { study-group },
+      company: company,
+      company-address: company-address,
+      company-logo: company-logo,
+      period: if (period-start != none and period-end != none) [#short-date(period-start) -- #short-date(period-end)],
+      date: if (submission-date != none) { custom-date-format(submission-date, lang: language, pattern: "long") },
+      study-info: info,
+      draft: draft,
+      date-today: custom-date-format(datetime.today(), lang: language, pattern: "long"),
       t: t,
     )
     pagebreak()
@@ -545,6 +574,65 @@
     examiner-gender: examiner-gender,
     appendix: none,
     major: major,
+    print-list-of-listings: print-list-of-listings,
+    print-list-of-tables: print-list-of-tables,
+    print-list-of-figures: print-list-of-figures,
+    body,
+  )
+}
+
+#let internship-report(
+  title: none,
+  subtitle: none,
+  author: none,
+  gender: none,
+  student-id: none,
+  study-group: "",
+  company: none,
+  company-address: none,
+  company-logo: none,
+  period-start: none,
+  period-end: none,
+  submission-date: none,
+  enable-header: true,
+  draft: true,
+  bib: none,
+  abbreviations-list: none,
+  print-abbreviations-list: true,
+  study-name: study-name.IFB,
+  variables-list: none,
+  language: "de",
+  appendix: none,
+  layout-mode: "screen",
+  print-list-of-listings: true,
+  print-list-of-tables: true,
+  print-list-of-figures: true,
+  body,
+) = {
+  _document(
+    document-type: "internship-report",
+    title: title,
+    subtitle: subtitle,
+    author: author,
+    gender: gender,
+    student-id: student-id,
+    study-group: study-group,
+    company: company,
+    company-address: company-address,
+    company-logo: company-logo,
+    period-start: period-start,
+    period-end: period-end,
+    submission-date: submission-date,
+    enable-header: enable-header,
+    draft: draft,
+    bib: bib,
+    abbreviations-list: if (abbreviations-list != none) { abbreviations-list } else { () },
+    study-name: study-name,
+    variables-list: if (variables-list != none) { variables-list } else { () },
+    language: language,
+    appendix: appendix,
+    layout-mode: layout-mode,
+    print-abbreviations-list: if (abbreviations-list != none) { print-abbreviations-list } else { false },
     print-list-of-listings: print-list-of-listings,
     print-list-of-tables: print-list-of-tables,
     print-list-of-figures: print-list-of-figures,
