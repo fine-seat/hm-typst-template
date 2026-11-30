@@ -139,3 +139,51 @@
   date-today: "4. Oktober 2026",
   t: en,
 )
+
+#pagebreak()
+
+#state("draft", true).update(true)
+#internship-report-titlepage(
+  author: "Erika Mustermann",
+  gender: "w",
+  id: 12345678,
+  study-group: "IF5A",
+  company: "Beispiel GmbH",
+  company-address: [Musterstraße 1 \ 80331 München],
+  company-logo: rect(width: 6cm, height: 1.5cm, fill: luma(220)),
+  period: [01.08.2024 -- 14.03.2025],
+  date: "9. März 2025",
+  study-info: ifb,
+  draft: true,
+  date-today: "4. Oktober 2026",
+  t: de,
+)
+
+#pagebreak()
+
+#state("draft", false).update(false)
+#internship-report-titlepage(
+  title: [Internship Report],
+  subtitle: [Practical semester in software development],
+  author: "Alex Example",
+  gender: "d",
+  id: 87654321,
+  study-group: "DC5",
+  company: "Example Inc.",
+  period: [01.03.2026 -- 31.08.2026],
+  date: "October 4, 2026",
+  study-info: dcb,
+  draft: false,
+  date-today: "October 4, 2026",
+  t: en,
+)
+
+#pagebreak()
+
+#state("draft", true).update(true)
+#internship-report-titlepage(
+  study-info: ifb,
+  draft: true,
+  date-today: "4. Oktober 2026",
+  t: de,
+)

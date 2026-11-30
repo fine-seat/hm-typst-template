@@ -235,3 +235,76 @@
 
   ])
 }
+
+#let internship-report-titlepage(
+  title: none,
+  subtitle: none,
+  author: none,
+  gender: none,
+  id: none,
+  study-group: none,
+  company: none,
+  company-address: none,
+  company-logo: none,
+  period: none,
+  date: none,
+  study-info: none,
+  draft: true,
+  date-today: none,
+  t: none,
+) = {
+  let label(it) = text(weight: "bold", it)
+
+  align(center, [
+    #v(1cm)
+
+    #image("../media/HM_logo.png", width: 45%)
+
+    #t.hm \
+    #study-info.fk \
+    #study-info.degree-level #study-info.name
+
+    #v(2cm)
+
+    #text(size: 16pt, weight: "bold", if (title != none) { title } else { t.internship-report })
+
+    #if (subtitle != none) { subtitle } else { t.practical-semester }
+
+    #v(0.5cm)
+
+    #if draft {
+      text(size: 14pt, hm-color)[
+        #t.draft \
+        #t.as-of: #date-today]
+    }
+
+    #v(1fr)
+
+    #label(t.host-company)
+
+    #if (company-logo != none) {
+      block(height: 1.5cm, company-logo)
+    }
+
+    #if (company != none) { company } else { todo[#t.host-company] }
+    #if (company-address != none) { [\ #company-address] }
+
+    #v(0.5em)
+
+    #label(t.period)
+
+    #if (period != none) { period } else { todo[#t.period] }
+
+    #v(0.5em)
+
+    #label[#(t.author)(gender: gender)]
+
+    #if (author != none) { author } else { todo[#(t.author)(gender: "m")] } \
+    #t.study-group: #if (study-group != none) { study-group } else { todo[#t.study-group] } \
+    #t.student-id: #if (id != none) { id } else { todo[#t.student-id] }
+
+    #v(0.5em)
+
+    #t.submission-date: #if (date != none) { date } else { todo[#t.submission-date] }
+  ])
+}
