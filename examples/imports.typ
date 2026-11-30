@@ -1,1 +1,1 @@
-#import "@preview/scribbling-hm:0.1.13": *
+#import "@preview/scribbling-hm:0.1.14": *
