@@ -103,7 +103,7 @@ The template also supports project documentation for a Modularbeit. Use `modular
 )
 ```
 
-Modularbeiten do not include the thesis declaration, abstract, or blocking notice. Lists of abbreviations, figures, listings, and tables can be disabled individually with the corresponding `print-*` parameters. A complete example is available in [`examples/modularbeit.typ`](https://github.com/fine-seat/hm-typst-template/blob/v0.1.13/examples/modularbeit.typ).
+Modularbeiten do not include the thesis declaration, abstract, or blocking notice. Lists of abbreviations, figures, listings, and tables can be disabled individually with the corresponding `print-*` parameters. A complete example is available in [`examples/modularbeit.typ`](https://github.com/fine-seat/hm-typst-template/blob/v0.1.14/examples/modularbeit.typ).
 
 ### Hauptseminar
 
@@ -122,7 +122,7 @@ The template also supports Hauptseminar papers. Use `hauptseminar-paper` and pro
 )
 ```
 
-The seminar layout includes a dedicated title page for the paper and a course/major label. A complete example is available in [`examples/hauptseminar.typ`](https://github.com/fine-seat/hm-typst-template/blob/v0.1.13/examples/hauptseminar.typ).
+The seminar layout includes a dedicated title page for the paper and a course/major label. A complete example is available in [`examples/hauptseminar.typ`](https://github.com/fine-seat/hm-typst-template/blob/v0.1.14/examples/hauptseminar.typ).
 
 ### Internship report (Praxisbericht/Praxissemester)
 
@@ -145,7 +145,7 @@ For the report on the practical semester, use `internship-report`. The title pag
 )
 ```
 
-`title` and `subtitle` default to "Praktikumsbericht" and "Über das Praktische Studiensemester" (or their English equivalents) and can be overridden. Internship reports do not include the declaration, abstract, or blocking notice. A complete example is available in `examples/internship-report.typ`.
+`title` and `subtitle` default to "Praktikumsbericht" and "Über das Praktische Studiensemester" (or their English equivalents) and can be overridden. Internship reports do not include the declaration, abstract, or blocking notice. A complete example is available in [`examples/internship-report.typ`](https://github.com/fine-seat/hm-typst-template/blob/v0.1.14/examples/internship-report.typ).
 
 The repository contains complete examples for all supported document types. Compile them from the `examples` directory with:
 

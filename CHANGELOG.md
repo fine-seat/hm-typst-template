@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.14
 
 > [!TIP]
 > Added an `internship-report` template for reports on the practical semester (Praxisbericht). Its title page shows the host company with optional logo and address, the internship period, the author with study group and student ID, and the submission date. The rest of the document uses the same layout as the other templates.
